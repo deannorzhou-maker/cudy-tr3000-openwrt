@@ -1,0 +1,20 @@
+# /etc/config/wireless 示例：在同一个 5G 射频 (radio1) 上创建多个隔离 SSID
+# 说明：刷机后请在 LuCI「网络 -> 无线」核对你的实际 radio 设备名 (radio0/radio1)
+
+config wifi-iface 'wifinet_us1'
+	option device 'radio1'
+	option mode 'ap'
+	option ssid 'TK-US-01'
+	option encryption 'psk2'
+	option key 'ChangeMe_Password1'
+	option network 'wifi_us1'
+	option isolate '1'
+
+config wifi-iface 'wifinet_us2'
+	option device 'radio1'
+	option mode 'ap'
+	option ssid 'TK-US-02'
+	option encryption 'psk2'
+	option key 'ChangeMe_Password2'
+	option network 'wifi_us2'
+	option isolate '1'

@@ -1,0 +1,22 @@
+# /etc/config/network 追加示例：为不同 TikTok 运营 Wi-Fi 划分独立网段
+# 说明：将不同 SSID 绑定到不同网段，配合 PassWall2 按源 IP 段分流到不同落地节点
+
+config interface 'wifi_us1'
+	option proto 'static'
+	option device 'br-wifi_us1'
+	option ipaddr '192.168.10.1'
+	option netmask '255.255.255.0'
+
+config device
+	option name 'br-wifi_us1'
+	option type 'bridge'
+
+config interface 'wifi_us2'
+	option proto 'static'
+	option device 'br-wifi_us2'
+	option ipaddr '192.168.20.1'
+	option netmask '255.255.255.0'
+
+config device
+	option name 'br-wifi_us2'
+	option type 'bridge'
